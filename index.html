@@ -26,8 +26,8 @@ form.addEventListener('submit', async event => {
   let payload;
   let loaded = false;
   try {
-    const pieces = await Promise.all(Array.from({length: 14}, async (_, index) => {
-      const part = await fetch('./gallery-' + String(index).padStart(2, '0') + '.txt');
+    const pieces = await Promise.all(Array.from({length: 24}, async (_, index) => {
+      const part = await fetch('./gallery-dec28-' + String(index).padStart(2, '0') + '.txt');
       if (!part.ok) throw new Error('Unavailable payload');
       return (await part.text()).trim();
     }));
